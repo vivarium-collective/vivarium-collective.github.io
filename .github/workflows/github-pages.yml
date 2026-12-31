@@ -12,11 +12,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
       - name: Install Ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: 3.0.1
+          # Ruby version is declared once in .ruby-version (currently the 3.0
+          # series). setup-ruby reads it when no ruby-version input is given,
+          # and resolves "3.0" to the latest 3.0.x the runner provides (e.g.
+          # 3.0.7) instead of a single patch that an image bump can drop.
           bundler-cache: true
       - name: Compile HTML
         run: bundle exec jekyll build
